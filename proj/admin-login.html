@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Login - SmartCare-StrayWatch</title>
+
+    <!-- Tailwind -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/backgrounds.css">
+    <link rel="stylesheet" href="css/animations.css">
+
+    <script>
+        function adminLogin() {
+            const user = document.getElementById("username").value;
+            const pass = document.getElementById("password").value;
+
+            if (user === "admin" && pass === "1234") {
+                window.location.href = "admin.html";
+            } else {
+                alert("Invalid admin credentials!");
+            }
+        }
+    </script>
+</head>
+
+<body class="bg-gray-50 fadeIn">
+
+    <!-- Background -->
+    <div class="absolute inset-0 bg-admin -z-10"></div>
+    <div class="absolute inset-0 bg-hero opacity-20 -z-10"></div>
+
+    <!-- LOGIN CARD -->
+    <div class="flex justify-center items-center h-screen px-4">
+
+        <div class="bg-white shadow-xl rounded-xl p-10 w-full max-w-md scaleUp">
+
+            <h1 class="text-3xl font-bold text-center text-blue-700">
+                SmartCare-StrayWatch
+            </h1>
+            <p class="text-center text-gray-600 -mt-1 mb-6">
+                Admin Login Panel
+            </p>
+
+            <div class="space-y-4">
+
+                <input id="username" type="text" placeholder="Admin Username" class="w-full p-3 border rounded" />
+
+                <input id="password" type="password" placeholder="Password" class="w-full p-3 border rounded" />
+
+                <button onclick="adminLogin()"
+                    class="w-full bg-blue-600 text-white p-3 rounded-lg text-lg hover:bg-blue-700">
+                    Login
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>
