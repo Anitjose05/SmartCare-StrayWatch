@@ -1,138 +1,74 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 
 <head>
-    <meta charset="UTF-8" />
+    <meta charset="UTF-8">
     <title>View Reports - SmartCare-StrayWatch</title>
-
-    <!-- Tailwind -->
     <script src="https://cdn.tailwindcss.com"></script>
-
-    <!-- Custom CSS -->
-    <link rel="stylesheet" href="css/backgrounds.css">
-    <link rel="stylesheet" href="css/animations.css">
-
-    <script type="module">
-        import { getReports, updateReportStatus } from "./js/api.js";
-
-        async function loadReports() {
-            const tableBody = document.getElementById("reportTable");
-
-            tableBody.innerHTML = `
-        <tr>
-          <td colspan="6" class="p-4 text-center text-gray-500">
-            Loading reports...
-          </td>
-        </tr>
-      `;
-
-            const res = await getReports();
-
-            if (!res.success) {
-                tableBody.innerHTML = `
-          <tr>
-            <td colspan="6" class="p-4 text-center text-red-500">
-              Failed to load reports
-            </td>
-          </tr>
-        `;
-                return;
-            }
-
-            tableBody.innerHTML = "";
-
-            res.reports.forEach((r) => {
-                const row = document.createElement("tr");
-
-                row.innerHTML = `
-          <td class="border p-3">${r.id}</td>
-          <td class="border p-3">${r.location}</td>
-          <td class="border p-3">${r.urgency}</td>
-          <td class="border p-3">
-            ${r.image ?
-                        `<img src="${r.image}" class="w-20 h-20 object-cover rounded shadow">`
-                        :
-                        `<span class="text-gray-500">No Image</span>`
-                    }
-          </td>
-          <td class="border p-3 font-semibold">${r.status ?? 'Pending'}</td>
-
-          <td class="border p-3">
-            <select class="p-2 border rounded" onchange="updateStatus('${r.id}', this.value)">
-              <option value="">Change Status</option>
-              <option value="Pending">Pending</option>
-              <option value="In Progress">In Progress</option>
-              <option value="Resolved">Resolved</option>
-            </select>
-          </td>
-        `;
-
-                tableBody.appendChild(row);
-            });
-        }
-
-        window.updateStatus = async function (id, status) {
-            if (!status) return;
-
-            const res = await updateReportStatus(id, status);
-
-            if (res.success) {
-                alert("Status updated!");
-                loadReports();
-            } else {
-                alert("Error updating status");
-            }
-        };
-
-        window.onload = loadReports;
-    </script>
 </head>
 
-<body class="bg-gray-50 fadeIn">
+<body class="bg-gray-50">
 
-    <!-- Background -->
-    <div class="absolute inset-0 bg-waves -z-10"></div>
-
-    <!-- NAVBAR -->
-    <nav class="bg-white shadow p-4 scaleUp">
+    <nav class="bg-white shadow p-4">
         <div class="max-w-7xl mx-auto flex justify-between items-center">
-
-            <div>
-                <h1 class="text-2xl font-bold text-blue-700">SmartCare-StrayWatch</h1>
-                <p class="text-sm text-gray-600 -mt-1">Stray Dog Management System</p>
-            </div>
-
+            <h1 class="text-2xl font-bold text-blue-700">SmartCare-StrayWatch</h1>
             <div class="space-x-6 text-lg">
                 <a href="home.html">Home</a>
                 <a href="report.html">Report Case</a>
                 <a href="reports.html" class="text-blue-600 font-bold">View Reports</a>
-                <a href="admin-login.html" class="text-red-600 font-bold">Admin</a>
             </div>
-
         </div>
     </nav>
 
-    <!-- CONTENT WRAPPER -->
-    <div class="max-w-6xl mx-auto bg-white shadow-xl p-10 rounded-xl mt-16 scaleUp">
+    <div class="max-w-6xl mx-auto bg-white shadow-xl p-10 rounded-xl mt-16">
 
-        <h2 class="text-3xl font-bold mb-6 text-gray-800">All Submitted Reports</h2>
+        <h2 class="text-3xl font-bold mb-6">All Reports</h2>
 
         <table class="w-full border-collapse">
             <thead>
-                <tr class="bg-gray-200 text-left">
+                <tr class="bg-gray-200">
                     <th class="border p-3">ID</th>
                     <th class="border p-3">Location</th>
+                    <th class="border p-3">District</th>
+                    <th class="border p-3">Local Body</th>
                     <th class="border p-3">Urgency</th>
-                    <th class="border p-3">Image</th>
                     <th class="border p-3">Status</th>
-                    <th class="border p-3">Action</th>
                 </tr>
             </thead>
-
-            <tbody id="reportTable" class="fadeIn"></tbody>
+            <tbody id="reportTable"></tbody>
         </table>
 
     </div>
+
+    <script>
+
+        let reports = JSON.parse(localStorage.getItem("reports")) || [];
+        const tableBody = document.getElementById("reportTable");
+
+        if (reports.length === 0) {
+            tableBody.innerHTML =
+                `<tr><td colspan="6" class="p-4 text-center text-gray-500">
+No reports submitted yet.
+</td></tr>`;
+        }
+
+        reports.forEach((r, index) => {
+
+            const row = document.createElement("tr");
+
+            row.innerHTML = `
+<td class="border p-3">${index + 1}</td>
+<td class="border p-3">${r.location}</td>
+<td class="border p-3">${r.district}</td>
+<td class="border p-3">${r.localBody}</td>
+<td class="border p-3">${r.urgency}</td>
+<td class="border p-3">${r.status}</td>
+`;
+
+            tableBody.appendChild(row);
+        });
+
+    </script>
 
 </body>
 
